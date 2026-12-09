@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least admitted length is one, as in Eq. (16). Total definitions at L = 0 and nonpositive rates lie outside the frozen quantifiers.",
+      "clause": "chain-and-rates",
+      "conclusion": "These binders impose the eigenspace obligation on every frozen choice of L, α, and β, including rates that produce colliding roots.",
+      "definitions": "The configuration type Fin L → Bool uses false for an empty site and true for an occupied site. Lean index i refers to paper site i + 1.",
+      "dependencies": "The target encodes the finite Boolean chain with Fin and Bool and the rate parameters with Mathlib reals. Its binders have no spectral preconditions.",
+      "hypotheses": "Section II specifies a finite open chain and free boundary rates. The frozen README specifies strictly positive rates and fixes λ = 1 for the spectral conjecture.",
+      "nonvacuity": "The assumptions are jointly satisfiable. The pinned counterexample uses L = 5, α = 1/3, and β = 2/5.",
+      "quantifiers": "The target ranges over every natural L with 1 ≤ L and separately over α and β in ℝ with both rates strictly positive.",
+      "scope_and_credit": "Ayyer and Mallick give the process in §II, pp. 2–3. The scope under review is the positive-rate model explicitly registered in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When L = 1 the guard i + 1 < L fails at every index. For larger L the final site cannot be selected as the left endpoint of a bulk move.",
+      "clause": "bulk-at-unit-annihilation-rate",
+      "conclusion": "The natural count contributes one unit of rate for each bond that sends the entire source configuration to the specified target.",
+      "definitions": "On an occupied left site, bulkMove clears that site and toggles its right neighbour. Starting from 10 this produces 01, and starting from 11 it produces 00.",
+      "dependencies": "Function.update preserves the values at all other sites. The adjacent indices are distinct and the finite sum checks all bonds using the bound in the definition.",
+      "hypotheses": "The occupied-left-site guard enforces the initial patterns of Eq. (1). The unit contribution for the second pattern uses the λ = 1 choice at the end of §II.",
+      "nonvacuity": "At L = 2 the 10 to 01 move contributes one, as does the 11 to 00 move. The guard likewise yields zero when the starting bond is 00 or 01.",
+      "quantifiers": "For each ordered pair of configurations, bulkCount checks each bond with a left site i and a right site i + 1 within the chain.",
+      "scope_and_credit": "The hopping and pair-annihilation rules are Ayyer and Mallick’s Eq. (1). The last paragraph of §II specializes those rules to λ = 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L = 1 the flip is still defined and may share a target with right removal. The generator adds the two rates when the initial site is occupied.",
+      "clause": "left-boundary",
+      "conclusion": "The left event contributes α to the off-diagonal entry of the matching target from either initial occupancy of the first site.",
+      "definitions": "Index zero represents the leftmost site. Updating it to its Boolean negation leaves every other site fixed and implements both left-boundary transitions.",
+      "dependencies": "The guard 0 < L supplies a valid Fin L index. Function.update changes only that site and the rate enters via the leftCount term of offRate.",
+      "hypotheses": "At λ = 1 the two rates α and αλ in Eq. (2) are equal. The frozen α is positive and offRate scales the indicator by α.",
+      "nonvacuity": "For L = 1 an empty site has a left flip to occupied, and an occupied site has a left flip to empty. Each event gives a positive α contribution.",
+      "quantifiers": "For each positive length and source-target pair, leftCount compares the target with the single configuration obtained by toggling index zero.",
+      "scope_and_credit": "The two left-boundary rates come from Eq. (2) of Ayyer and Mallick. Equality of the rates is specific to the λ = 1 setting of this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L = 1 the right removal and the left removal give the same transition, and both rates appear in the upper-right entry of Eq. (16).",
+      "clause": "right-boundary",
+      "conclusion": "The right event adds β exactly when the target is reached by removing the particle from the last site of the source.",
+      "definitions": "The final site has Lean index L − 1. If it is occupied, replacing it by false deletes the particle and preserves the rest of the configuration.",
+      "dependencies": "The positive-length guard permits the index L − 1 and the arithmetic proof supplies its bound. OffRate uses the resulting indicator beside the other rates.",
+      "hypotheses": "Equation (3) supplies the exit rate β. The true guard enforces an initially occupied final site and offRate multiplies the indicator by the positive β.",
+      "nonvacuity": "A single occupied site supplies a right-removal event of positive rate β. A single empty site has no right-removal event.",
+      "quantifiers": "For each positive length and source-target pair, rightCount checks occupancy and the removal transition at the unique index L − 1.",
+      "scope_and_credit": "Right-boundary removal is given by Eq. (3) in §II of Ayyer and Mallick. Its rate β is unchanged by the unit annihilation specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using the order empty, occupied at L = 1 yields columns (−α, α) and (α + β, −α − β), in agreement with Eq. (16).",
+      "clause": "column-generator",
+      "conclusion": "Entry M_L(t,s) gives the total rate from s to t off the diagonal. The negative outgoing sum on the diagonal gives zero column sums.",
+      "definitions": "OffRate sums the bulk bond count, α times the left indicator, and β times the right indicator. GenMat uses this outgoing rate at row t, column s.",
+      "dependencies": "The finite sums use the configuration type of the frozen model and the three rate indicators. Matrix.toLin' applies the matrix to column coordinate vectors.",
+      "hypotheses": "The outgoing-rate sum on the diagonal excludes the source itself. The off-diagonal case uses rates from s to t under the three local rules.",
+      "nonvacuity": "For L ≥ 1 and positive α the left flip provides an off-diagonal transition from each source, giving a nonzero generator.",
+      "quantifiers": "For fixed parameters the definition covers every row t and source column s. The finite diagonal sum in column s ranges over all possible destination configurations.",
+      "scope_and_credit": "The proof of Eq. (15) in §III.B sets the destination-row convention. Lean indexes by configurations directly, and a common relabeling of rows and columns preserves eigenspace dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A real μ outside the spectrum gives dimension zero. At a repeated real eigenvalue the same upper bound applies, which expresses the single Jordan block assertion.",
+      "clause": "real-eigenspace",
+      "conclusion": "A real eigenvalue has a nonzero eigenspace. The bound by one makes the space one-dimensional, which means it has one independent eigenvector direction.",
+      "definitions": "The expression μ • 1 is μ times the identity matrix. Matrix.toLin' gives the shifted linear map and Module.finrank ℝ measures the dimension of its real kernel.",
+      "dependencies": "The target uses the column generator, the identity and Mathlib kernel and dimension definitions. The prior theorem is used later only as a disproof of this target.",
+      "hypotheses": "The obligation uses the frozen positive-length, positive-rate generator at λ = 1. An explicit eigenvalue premise is redundant because a real shift outside the spectrum has zero kernel.",
+      "nonvacuity": "Zero column sums force a singular square matrix and hence a nontrivial zero eigenspace. The fixed counterexample gives nullity at least two at the real eigenvalue −2.",
+      "quantifiers": "After L, α, and β are fixed by the outer universal quantifiers, the conclusion quantifies over every real μ with no restriction on its algebraic multiplicity.",
+      "scope_and_credit": "The geometric assertion belongs to Ayyer and Mallick, §V, p. 14 after Eq. (79). The real specialization is explicit and the later pinned TrureTuring witness remains a counterexample after complexification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf03969cf788564c32cf9d2777c292ff349df4ae917ba2b80a5f63b00edd2ee6",
+  "repository": "lean4human/L4H-20261209-152021-6F77-ayyer-mallick-2010-annihilation-maximal-degeneracy",
+  "reviewer_operation": "site-review-BdTbkUHWDm6mQLUpduw0MsetdE1N6I08Dsd88bavh90",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies the positive-length and positive-rate real-scalar instance of the unnumbered geometric multiplicity conjecture in §V, p. 14. The six clauses account for the configurations and parameter domain, all local rules at λ = 1, the column generator and its diagonal, and the full universal eigenspace bound written in the README. Section II, Eqs. (1)–(3), the closing specialization of §II, and §III.B, Eq. (16) and the proof of Eq. (15), supply the corresponding definitions. The frozen target expresses the positive assertion. The source uses unrestricted eigenvalue language, and the real witness also refutes that assertion over ℂ. The characteristic polynomial formulas in Conjectures 1 and 2 have separate source coordinates and concern algebraic multiplicity.",
+  "source_digest": "097a665bff5ba59ace504801d9ef97afdabc22a7ec75306d0e8d7ffbc92e2acc",
+  "target_id": "proposition"
+}
